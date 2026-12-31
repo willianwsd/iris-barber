@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #F4F4F7;
+    color: #09090B;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    background-color: #F4F4F7;
+    color: #09090B;
+    min-height: 100dvh;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  #root {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #09090B;
+    color: #FAFAFA;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls in mobile viewports */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/[0.74] dark:bg-zinc-900/[0.66] border border-black/[0.09] dark:border-white/[0.14] shadow-glass-light dark:shadow-glass;
+  }
+
+  .glass-card-subtle {
+    @apply backdrop-blur-lg bg-white/[0.58] dark:bg-zinc-900/[0.46] border border-black/[0.07] dark:border-white/[0.09];
+  }
+
+  .glass-input {
+    @apply w-full rounded-2xl backdrop-blur-md bg-white/80 dark:bg-zinc-950/65 border border-black/10 dark:border-white/15 px-4 py-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-crimson/40 dark:focus:ring-crimson/50 focus:border-crimson/50 transition-all;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold px-5 py-3.5 text-sm shadow-lg shadow-black/15 dark:shadow-white/10 hover:opacity-95 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-all;
+  }
+
+  .btn-crimson {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E11D48] to-[#BE123C] text-white font-semibold px-5 py-3.5 text-sm shadow-lg shadow-crimson/25 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-all;
+  }
+
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-semibold px-4 py-3 text-sm shadow-lg shadow-emerald/25 hover:brightness-105 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none transition-all;
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl backdrop-blur-md bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 font-medium px-4 py-2.5 text-sm hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-[0.98] transition-all;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim scrollbar for horizontal date pickers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for installed iOS/Android PWAs (notch & gesture bar) */
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom));
+}
