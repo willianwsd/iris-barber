@@ -1,5 +1,5 @@
 💈 Iris Barber
-
+![CI - Build & Quality Check](https://github.com/willianwsd/iris-barber/actions/workflows/ci.yml/badge.svg)
 Sistema PWA (Progressive Web App) mobile-first desenvolvido para o agendamento de cortes e gestão financeira individual de barbeiros. O projeto foi construído com foco em performance, simplicidade no uso diário pelo celular e isolamento seguro de dados.
 
 ✨ Funcionalidades
@@ -65,7 +65,10 @@ npm run dev
 Build para produção:
 
 npm run build
+## 🔄 CI/CD
 
+- **Integração Contínua (GitHub Actions):** validação automática de tipos TypeScript (`tsc --noEmit`), build de produção (`vite build`), auditoria de dependências (`npm audit`) e geração de artefato a cada `push` ou `pull request` na branch `main`.
+- **Entrega Contínua (Vercel):** deploy automático em nuvem a partir da branch principal.
 🔒 Segurança
 
 Variáveis sensíveis protegidas via .env (ignoradas no versionamento).
